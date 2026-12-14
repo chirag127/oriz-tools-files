@@ -1,5 +1,5 @@
 // Pure helpers for the OCR tool. The recognition itself runs in tesseract.js inside the browser.
-import { mergePdfBytes } from './pdf-ops';
+import { mergePdfBytes } from './pdf-ops-lazy';
 
 export const OCR_LANGUAGES: readonly { readonly code: string; readonly label: string }[] = [
   { code: 'eng', label: 'English' },

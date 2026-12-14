@@ -1,5 +1,5 @@
 // Small browser file helpers shared by the invoice and resume tools.
-export { downloadBlob } from './browser';
+export { downloadBlob } from './download';
 
 export function readAsDataURL(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {

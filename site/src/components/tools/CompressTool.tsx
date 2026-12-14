@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { compressPdfRasterBytes, downloadBytes } from '@/lib/browser';
+import { compressPdfRasterBytes } from '@/lib/browser-lazy';
+import { downloadBytes } from '@/lib/download';
 import { COMPRESS_PRESETS, type CompressPresetKey, isPdfFile } from '@/lib/options';
-import { compressPdfLosslessBytes } from '@/lib/pdf-ops';
+import { compressPdfLosslessBytes } from '@/lib/pdf-ops-lazy';
 import { baseName, describeFileError, formatBytes, sizeChange } from '@/lib/pdf-utils';
 import { FileDrop, PrivacyLine, ToolMessages } from './shared';
 

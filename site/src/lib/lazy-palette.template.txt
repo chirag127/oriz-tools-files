@@ -1,0 +1,50 @@
+// Template for the lazy command palette (see astro.config.mjs). The shell Header renders the
+// palette with client:idle, which would ship the dialog, cmdk and Radix code (about 28 KB gzip)
+// on every page. This wrapper keeps the same module id, loads the real palette on the first
+// Ctrl/Cmd+K or click on [data-oriz-palette-open], then replays that action.
+import { createElement, useEffect, useRef, useState } from 'react';
+
+export function OrizCommandPalette({ items }) {
+  const [Palette, setPalette] = useState(null);
+  const pending = useRef(null);
+  useEffect(() => {
+    if (Palette) return undefined;
+    let active = true;
+    const stop = () => {
+      active = false;
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onClick);
+    };
+    const load = (trigger) => {
+      if (!active) return;
+      stop();
+      pending.current = trigger;
+      import('__REAL__').then((m) => setPalette(() => m.OrizCommandPalette));
+    };
+    function onKey(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        load({ kind: 'key' });
+      }
+    }
+    function onClick(e) {
+      const target = e.target?.closest?.('[data-oriz-palette-open]');
+      if (target) load({ kind: 'click', target });
+    }
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('click', onClick);
+    return stop;
+  }, [Palette]);
+  // Child effects run first, so the real palette listeners exist when we replay the trigger.
+  useEffect(() => {
+    const trigger = pending.current;
+    if (!Palette || !trigger) return;
+    pending.current = null;
+    if (trigger.kind === 'key') {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+    } else {
+      trigger.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+  }, [Palette]);
+  return Palette ? createElement(Palette, { items }) : null;
+}

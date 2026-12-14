@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { downloadBytes } from '@/lib/browser';
+import { downloadBytes } from '@/lib/download';
 import { buildSplitGroups, isPdfFile, pluralize, type SplitMode } from '@/lib/options';
-import { createZipBytes, getPdfPageCount, splitPdfBytes } from '@/lib/pdf-ops';
+import { createZipBytes, getPdfPageCount, splitPdfBytes } from '@/lib/pdf-ops-lazy';
 import { baseName, describeFileError, formatBytes, groupFileName } from '@/lib/pdf-utils';
 import { FileDrop, PrivacyLine, ToolMessages } from './shared';
 

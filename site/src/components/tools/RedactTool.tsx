@@ -1,9 +1,10 @@
 import { DownloadIcon, Undo2Icon } from 'lucide-react';
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { downloadBytes, openPdfViewer, type PdfViewer } from '@/lib/browser';
+import { openPdfViewer, type PdfViewer } from '@/lib/browser-lazy';
+import { downloadBytes } from '@/lib/download';
 import { isPdfFile } from '@/lib/options';
-import { type RedactedPage, redactPdfBytes } from '@/lib/pdf-ops';
+import { type RedactedPage, redactPdfBytes } from '@/lib/pdf-ops-lazy';
 import { baseName, describeFileError, formatBytes } from '@/lib/pdf-utils';
 import { FileDrop, PrivacyLine, ToolMessages } from './shared';
 

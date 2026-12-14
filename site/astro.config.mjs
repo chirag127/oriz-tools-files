@@ -1,8 +1,22 @@
+import { readFileSync } from 'node:fs';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration } from '@vite-pwa/astro';
 import { defineConfig } from 'astro/config';
+
+// Speed budget: swap the shell's eager command palette module for a tiny lazy wrapper. The wrapper
+// keeps the module id (so Astro's island entry still points at it) and imports the real file with
+// a ?real query on first use. See src/lib/lazy-palette.template.txt.
+const paletteTemplate = readFileSync(new URL('./src/lib/lazy-palette.template.txt', import.meta.url), 'utf8');
+const lazyCommandPalette = {
+  name: 'oriz-lazy-command-palette',
+  enforce: 'pre',
+  transform(code, id) {
+    if (id.includes('?real') || !/oriz-shell[\\/]dist[\\/]ui[\\/]command-palette\.js$/.test(id)) return null;
+    return { code: paletteTemplate.replace('__REAL__', `${id}?real`), map: null };
+  },
+};
 
 export default defineConfig({
   site: 'https://oriz.in',
@@ -69,7 +83,7 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [lazyCommandPalette, tailwindcss()],
     build: {
       sourcemap: false,
     },

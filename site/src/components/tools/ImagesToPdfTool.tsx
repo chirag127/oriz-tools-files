@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
-import { downloadBytes, normalizeImageForPdf } from '@/lib/browser';
+import { normalizeImageForPdf } from '@/lib/browser-lazy';
+import { downloadBytes } from '@/lib/download';
 import { isImageFile, pluralize, sanitizeFileStem } from '@/lib/options';
-import { imagesToPdfBytes, type PdfPageSizeMode } from '@/lib/pdf-ops';
+import { imagesToPdfBytes, type PdfPageSizeMode } from '@/lib/pdf-ops-lazy';
 import { describeFileError, formatBytes, moveItem } from '@/lib/pdf-utils';
 import { FileDrop, PrivacyLine, ToolMessages } from './shared';
 

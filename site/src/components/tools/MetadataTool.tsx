@@ -3,9 +3,9 @@ import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { downloadBytes } from '@/lib/browser';
+import { downloadBytes } from '@/lib/download';
 import { isPdfFile } from '@/lib/options';
-import { type PdfMetadata, readPdfMetadata, writePdfMetadata } from '@/lib/pdf-ops';
+import { type PdfMetadata, readPdfMetadata, writePdfMetadata } from '@/lib/pdf-ops-lazy';
 import { baseName, describeFileError, formatBytes } from '@/lib/pdf-utils';
 import { FileDrop, PrivacyLine, ToolMessages } from './shared';
 
