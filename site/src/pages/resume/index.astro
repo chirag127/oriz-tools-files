@@ -1,0 +1,11 @@
+---
+import Builder from '../../components/resume/Builder';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getPdfTool } from '../../lib/tools';
+
+const tool = getPdfTool('resume');
+---
+
+<ToolLayout tool={tool}>
+  <Builder client:load />
+</ToolLayout>

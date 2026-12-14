@@ -1,0 +1,11 @@
+---
+import Studio from '../../components/invoice/Studio';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getPdfTool } from '../../lib/tools';
+
+const tool = getPdfTool('invoice');
+---
+
+<ToolLayout tool={tool}>
+  <Studio client:load />
+</ToolLayout>

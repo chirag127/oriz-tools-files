@@ -1,0 +1,82 @@
+---
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import { pwaInfo } from 'virtual:pwa-info';
+import '../styles/globals.css';
+import AdSlot from '../components/AdSlot.astro';
+import AnalyticsHead from '../components/AnalyticsHead.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { type NavItem, PDF_TOOLS, SITE } from '../lib/tools';
+
+export interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: readonly NavItem[];
+  isAppPage?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, jsonLd = [], breadcrumbs = [], isAppPage = false, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = Astro.site ?? new URL(SITE.url);
+const ogImage = new URL(SITE.defaultOgImage, site).href;
+const fullTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const tools: NavItem[] = PDF_TOOLS.map((t) => ({ label: t.name, href: t.href }));
+const nav: NavItem[] = [{ label: 'All tools', href: '/tools/files/' }];
+const more: NavItem[] = [
+  { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-tools-files' },
+  { label: 'llms.txt', href: '/tools/files/llms.txt' },
+  { label: 'Privacy policy', href: '/tools/files/privacy/' },
+  { label: 'Terms of use', href: '/tools/files/terms/' },
+];
+---
+
+<Base
+  title={fullTitle}
+  description={description}
+  siteName={SITE.name}
+  siteUrl={SITE.url}
+  jsonLd={jsonLd}
+  breadcrumbs={breadcrumbs}
+  isAppPage={isAppPage}
+  noindex={noindex}
+>
+  <Fragment slot="head">
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}icons/pwa-192.png`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+    <AnalyticsHead />
+  </Fragment>
+  <Header slot="header" name="Oriz Files" homeHref="/tools/files/" section="Files" nav={nav} tools={tools} allLabel="All file tools" />
+  <Sidebar slot="sidebar" items={[...nav, ...tools]} label="File tools" />
+  <slot />
+  <AdSlot slot="after-main" />
+  <Footer
+    slot="footer"
+    name="Oriz Files"
+    blurb="Free PDF, invoice and resume tools that run in your browser. Your files stay on your device."
+    sectionTitle="Files"
+    links={nav}
+    toolsTitle="File tools"
+    tools={tools}
+    more={more}
+    credit="PDF.js (Apache-2.0) and pdf-lib (MIT) power the tools."
+  />
+  <Fragment slot="body-end">
+    <ConsentBanner />
+    <script>
+      import { registerSW } from 'virtual:pwa-register';
+
+      registerSW({ immediate: true });
+    </script>
+  </Fragment>
+</Base>

@@ -1,0 +1,11 @@
+---
+import OcrTool from '../../components/tools/OcrTool';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getPdfTool } from '../../lib/tools';
+
+const tool = getPdfTool('ocr-pdf');
+---
+
+<ToolLayout tool={tool}>
+  <OcrTool client:load />
+</ToolLayout>

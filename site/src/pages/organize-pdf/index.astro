@@ -1,0 +1,11 @@
+---
+import OrganizeTool from '../../components/tools/OrganizeTool';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getPdfTool } from '../../lib/tools';
+
+const tool = getPdfTool('organize-pdf');
+---
+
+<ToolLayout tool={tool}>
+  <OrganizeTool client:load />
+</ToolLayout>

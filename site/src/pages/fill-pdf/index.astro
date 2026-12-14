@@ -1,0 +1,11 @@
+---
+import FillTool from '../../components/tools/FillTool';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getPdfTool } from '../../lib/tools';
+
+const tool = getPdfTool('fill-pdf');
+---
+
+<ToolLayout tool={tool}>
+  <FillTool client:load />
+</ToolLayout>

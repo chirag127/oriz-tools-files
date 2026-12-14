@@ -1,0 +1,21 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+html {
+  font-size: 18px;
+}
+
+/* Invoice studio tokens map onto the shared kit tokens. */
+:root {
+  --lg-green: var(--primary);
+  --lg-gold: var(--border);
+  --lg-green-soft: var(--muted);
+  --lg-paper: var(--card);
+  --lg-ink: var(--foreground);
+  --lg-label: var(--muted-foreground);
+  --lg-rule: var(--border);
+  --lg-shadow-lift: 0 2px 10px rgb(0 0 0 / 0.08);
+  --oz-font-mono: var(--font-mono);
+  --oz-font-display: var(--font-sans);
+  --oz-radius-m: var(--radius-md);
+}
