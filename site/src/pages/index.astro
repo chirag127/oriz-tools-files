@@ -1,31 +1,22 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import { BadgeCheckIcon, ChevronDownIcon, Code2Icon, ShieldCheckIcon, WifiOffIcon, ZapIcon } from 'lucide-react';
-import HomeTools from '../components/HomeTools';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { groupTools, ICONS, TOOL_GROUPS } from '../lib/nav';
 import { buildFaqJsonLd, PDF_TOOLS, SITE } from '../lib/tools';
 
-const meta = {
-  'merge-pdf': { category: 'Organize', keywords: 'join combine' },
-  'split-pdf': { category: 'Organize', keywords: 'extract pages cut separate' },
-  'compress-pdf': { category: 'Optimize', keywords: 'shrink reduce size smaller' },
-  'pdf-to-images': { category: 'Convert', keywords: 'png jpg jpeg webp export' },
-  'images-to-pdf': { category: 'Convert', keywords: 'photo scan jpg png create' },
-  'rotate-pdf': { category: 'Organize', keywords: 'turn flip landscape portrait' },
-  'organize-pdf': { category: 'Organize', keywords: 'reorder delete remove extract sort rearrange pages' },
-  'page-numbers': { category: 'Edit', keywords: 'number footer paginate' },
-  'watermark-pdf': { category: 'Edit', keywords: 'stamp confidential draft text' },
-  'protect-pdf': { category: 'Secure', keywords: 'password encrypt lock aes' },
-  'unlock-pdf': { category: 'Secure', keywords: 'password decrypt remove open' },
-  'redact-pdf': { category: 'Secure', keywords: 'black out hide private censor' },
-  'sign-pdf': { category: 'Edit', keywords: 'signature autograph name sign' },
-  'fill-pdf': { category: 'Edit', keywords: 'form fields type fillable' },
-  'pdf-metadata': { category: 'Edit', keywords: 'title author properties info keywords' },
-  'pdf-to-text': { category: 'Convert', keywords: 'extract txt copy text' },
-  'ocr-pdf': { category: 'Convert', keywords: 'scan ocr searchable text recognize' },
-  invoice: { category: 'Documents', keywords: 'gst bill cgst sgst igst tax receipt' },
-  resume: { category: 'Documents', keywords: 'cv job template ats' },
-} as const;
-const homeTools = PDF_TOOLS.map((t) => ({ slug: t.slug, name: t.name, tagline: t.tagline, href: t.href, icon: t.icon, ...meta[t.slug] }));
+const groups = TOOL_GROUPS.map((group) => ({
+  id: group.label.toLowerCase(),
+  label: group.label,
+  description: group.description,
+  cards: groupTools(group).map((tool) => ({
+    title: tool.name,
+    href: tool.href,
+    description: tool.tagline,
+    icon: ICONS[tool.icon],
+    arrow: true,
+  })),
+}));
 
 const faqs = [
   {
@@ -46,7 +37,7 @@ const faqs = [
   { question: 'Which browsers work?', answer: 'Current versions of Chrome, Edge, Firefox and Safari on desktop and mobile.' },
   { question: 'Do the tools lower quality?', answer: 'Merge, split and lossless compress copy pages without re-encoding. Only strong compression and PDF to Images turn pages into pictures.' },
   { question: 'Can I process many files at once?', answer: 'Yes. Merge and Images to PDF accept many files, and Split and PDF to Images can download all results as one ZIP.' },
-  { question: 'Is the code open source?', answer: 'Yes. Oriz Files is MIT licensed and its code is public on GitHub.' },
+  { question: 'Is the code open source?', answer: 'Yes. Oriz Files is licensed under AGPL-3.0-or-later and its code is public on GitHub.' },
 ];
 
 const site = Astro.site ?? new URL(SITE.url);
@@ -66,7 +57,7 @@ const jsonLd = [
 ];
 const breadcrumbs = [
   { label: 'Oriz', href: '/' },
-  { label: 'file tools', href: '/tools/files/' },
+  { label: 'File tools', href: '/tools/files/' },
 ];
 ---
 
@@ -85,13 +76,25 @@ const breadcrumbs = [
       <li class="flex items-center gap-2"><ShieldCheckIcon className="size-5 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />Never uploaded</li>
       <li class="flex items-center gap-2"><BadgeCheckIcon className="size-5 text-blue-700 dark:text-blue-300" aria-hidden="true" />Free, no sign-up</li>
       <li class="flex items-center gap-2"><WifiOffIcon className="size-5 text-amber-800 dark:text-amber-300" aria-hidden="true" />Works offline</li>
-      <li class="flex items-center gap-2"><Code2Icon className="size-5" aria-hidden="true" />Open source (MIT)</li>
+      <li class="flex items-center gap-2"><Code2Icon className="size-5" aria-hidden="true" />Open source (AGPL-3.0-or-later)</li>
     </ul>
   </section>
 
-  <section aria-labelledby="tools-heading" class="mt-4">
+  <section aria-labelledby="tools-heading" class="mt-6 space-y-8">
     <h2 id="tools-heading" class="sr-only">All file tools</h2>
-    <HomeTools client:load tools={homeTools} />
+    {
+      groups.map((group) => (
+        <section aria-labelledby={`group-${group.id}`} class="space-y-3">
+          <div>
+            <h3 id={`group-${group.id}`} class="text-lg font-semibold">
+              {group.label} <span class="font-normal text-muted-foreground">({group.cards.length})</span>
+            </h3>
+            <p class="text-sm text-muted-foreground">{group.description}</p>
+          </div>
+          <CardGrid items={group.cards} label={`${group.label} tools`} />
+        </section>
+      ))
+    }
   </section>
 
   <section aria-labelledby="why-heading" class="mt-16 space-y-6 rounded-2xl bg-muted/40 p-6 sm:p-8">

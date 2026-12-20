@@ -1,6 +1,6 @@
 # Oriz Files
 
-> Free PDF tools that run entirely in the browser at https://oriz.in/tools/files/. Files are processed on the user's device with pdf-lib (MIT) and PDF.js (Apache-2.0); nothing is uploaded. No sign-up, no watermark.
+> Free PDF tools that run entirely in the browser at https://oriz.in/tools/files/. Files are processed on the user's device with pdf-lib and PDF.js; nothing is uploaded. No sign-up, no watermark.
 
 ## Tools
 
@@ -17,4 +17,4 @@
 
 ## Source
 
-- [GitHub repository (MIT)](https://github.com/chirag127/oriz-tools-files)
+- [GitHub repository (AGPL-3.0-or-later)](https://github.com/chirag127/oriz-tools-files)

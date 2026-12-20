@@ -1,12 +1,22 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ICONS } from '../lib/nav';
 import { PDF_TOOLS } from '../lib/tools';
+
+const cards = PDF_TOOLS.map((tool) => ({
+  title: tool.name,
+  href: tool.href,
+  description: tool.tagline,
+  icon: ICONS[tool.icon],
+  arrow: true,
+}));
 ---
 
 <BaseLayout title="Page not found" description="This page does not exist. Pick one of the free file tools instead." noindex>
   <h1 class="text-3xl font-bold">Page not found</h1>
   <p class="mt-2 text-muted-foreground">This page does not exist. Try one of these tools:</p>
-  <ul class="mt-6 grid gap-2">
-    {PDF_TOOLS.map((tool) => <li><a class="font-medium hover:underline" href={tool.href}>{tool.name}</a></li>)}
-  </ul>
+  <div class="mt-6">
+    <CardGrid items={cards} label="File tools" />
+  </div>
 </BaseLayout>
