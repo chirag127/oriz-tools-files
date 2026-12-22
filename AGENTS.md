@@ -1,21 +1,31 @@
 # oriz-tools-files
 
-Files tools at `oriz.in/tools/files/<tool>/`. Static Astro site in `site/`, no server.
+## Commands
 
-## Commands (run in `site/`)
+Run in `site`; commands come from `site/package.json`.
 
-| Job | Command |
-| --- | --- |
-| Install | `pnpm install` |
-| Unit tests | `pnpm test` |
-| Build | `pnpm build` |
-| Lint | `pnpm lint` |
-| E2E | `pnpm test:e2e` (after build) |
+- Install: `pnpm install`.
+- dev: `pnpm run dev`.
+- build: `pnpm run build`.
+- typecheck: `pnpm run typecheck`.
+- check: `pnpm run check`.
+- lint: `pnpm run lint`.
+- test: `pnpm run test`.
+- check:budget: `pnpm run check:budget`.
+- preview: `pnpm run preview`.
 
-## Layout
+## Ownership
 
-- `site/src/lib/tools.ts` and `tools-more.ts`: tool catalogue (steps, FAQs, related links).
-- `site/src/lib/pdf-ops.ts`: pure PDF functions (pdf-lib). `ocr.ts`, `invoice.ts`, `resume.ts`: pure helpers.
-- `site/src/components/tools/`: one React island per PDF tool. `invoice/` and `resume/` hold the studios.
-- `site/src/pages/<tool>/index.astro`: one page per tool using `ToolLayout.astro`.
-- `site/tests/unit/`: Vitest on the pure functions.
+- This scope is `subs/oriz-tools/subs/oriz-tools-files` inside the ORIZ family.
+- Repository knowledge: [okf/index.md](./okf/index.md).
+- Family instructions: [oriz-site AGENTS.md](../../../../AGENTS.md).
+- Workspace standards: [C:/ws/AGENTS.md](../../../../../../../../AGENTS.md).
+- Parent bundle: [okf/index.md](../../okf/index.md).
+- Put implementation details and review lessons in the owning repository bundle. Work in the child first, then update parent Git pointers bottom-up.
+
+## Rules
+
+- Process documents on the device. Load PDF, OCR, and WASM engines only when needed.
+- Use packaged local engine assets rather than adding a CDN. Preserve metadata and orientation when promised by the tool.
+- Keep the tool registry and page copy as the single source for navigation and metadata.
+- Keep credentials out of tracked files. Preserve existing child work. Do not create CLAUDE.md or log.md.
