@@ -23,6 +23,7 @@ const ACCENTS = ['#b3541e', '#14213d', '#1b5e20', '#6a1b9a', '#0d47a1', '#37474f
 export default function Builder() {
   const [data, setData] = useState<ResumeData>(emptyResume);
   const [saved, setSaved] = useState(true);
+  const [saveError, setSaveError] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -37,9 +38,11 @@ export default function Builder() {
   useEffect(() => {
     if (!hydrated) return;
     setSaved(false);
+    setSaveError(false);
     const t = setTimeout(() => {
-      save(data);
-      setSaved(true);
+      const success = save(data);
+      setSaved(success);
+      setSaveError(!success);
     }, 500);
     return () => clearTimeout(t);
   }, [data, hydrated]);
@@ -195,7 +198,11 @@ export default function Builder() {
   };
   const reset = () => {
     if (confirm('Clear everything? This wipes your saved draft.')) {
-      clear();
+      if (!clear()) {
+        setSaved(false);
+        setSaveError(true);
+        return;
+      }
       setData(emptyResume());
     }
   };
@@ -218,8 +225,8 @@ export default function Builder() {
           Reset
         </Button>
         <span className="toolbar__spacer" />
-        <Badge variant={saved ? 'secondary' : 'outline'} data-saved={saved}>
-          {saved ? 'Saved locally' : 'Saving…'}
+        <Badge variant={saveError ? 'destructive' : saved ? 'secondary' : 'outline'} data-saved={saved} role="status">
+          {saveError ? 'Not saved locally — export JSON to keep your work' : saved ? 'Saved locally' : 'Saving…'}
         </Badge>
       </div>
 

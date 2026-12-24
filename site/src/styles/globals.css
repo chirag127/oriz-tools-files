@@ -1,10 +1,6 @@
 @import '@chirag127/oriz-design/globals.css';
 @import '@chirag127/oriz-shell/shell.css';
 
-html {
-  font-size: 18px;
-}
-
 /* Invoice studio tokens map onto the shared kit tokens. */
 :root {
   --lg-green: var(--primary);

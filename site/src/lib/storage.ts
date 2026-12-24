@@ -108,22 +108,31 @@ export function fileName(r: ResumeData, ext: string): string {
 // --- browser-only glue (guarded) ---
 
 export function load(): ResumeData | null {
-  if (typeof localStorage === 'undefined') return null;
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return null;
   try {
-    return coerceResume(JSON.parse(raw));
+    if (typeof localStorage === 'undefined') return null;
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? coerceResume(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
 }
 
-export function save(r: ResumeData): void {
-  if (typeof localStorage === 'undefined') return;
-  localStorage.setItem(STORAGE_KEY, serialize(r));
+export function save(r: ResumeData): boolean {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    localStorage.setItem(STORAGE_KEY, serialize(r));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-export function clear(): void {
-  if (typeof localStorage === 'undefined') return;
-  localStorage.removeItem(STORAGE_KEY);
+export function clear(): boolean {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    localStorage.removeItem(STORAGE_KEY);
+    return true;
+  } catch {
+    return false;
+  }
 }

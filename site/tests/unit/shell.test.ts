@@ -63,15 +63,15 @@ describe.runIf(existsSync(dist))('kit shell in the built pages', () => {
     expect(related).toMatch(/class="group\/card /);
   });
 
-  it('footer is the kit footer with the AGPL license and the Cookies link', () => {
+  it('footer is the kit footer with the MIT license and the Cookies link', () => {
     const f = footer(home);
-    expect(f).toContain('AGPL-3.0-or-later');
+    expect(f).toContain('MIT');
     expect(f).toContain('>Cookies<');
     expect(f).not.toMatch(/Cookie policy/);
   });
 
-  it('no page mentions the MIT license', () => {
-    const hits = htmlFiles(dist).filter((path) => /\bMIT\b/.test(readFileSync(path, 'utf8')));
+  it('no page claims the AGPL license', () => {
+    const hits = htmlFiles(dist).filter((path) => /\bAGPL\b/.test(readFileSync(path, 'utf8')));
     expect(hits).toEqual([]);
   });
 });
