@@ -1,6 +1,7 @@
 // Site navigation built from the tool catalogue: header, sidebar groups, footer and the home card groups.
 // One list, so the sidebar, the phone menu and the home page always show the same tools in the same groups.
-import type { FooterProps, HeaderProps, SidebarProps } from '@chirag127/oriz-shell/react';
+import type { FooterProps, HeaderProps, SidebarProps } from '@chirag127/oriz-astro';
+import { orizFooter } from '@chirag127/oriz-brand';
 import {
   ArrowUpDownIcon,
   EraserIcon,
@@ -103,7 +104,6 @@ const PDF_ITEMS = PDF_TOOLS.filter((t) => !builders?.slugs.includes(t.slug)).map
 export const HEADER: HeaderProps = {
   name: 'Oriz Files',
   homeHref: '/tools/files/',
-  section: 'Files',
   nav: [HOME, ...BUILDER_ITEMS],
   tools: PDF_ITEMS,
   toolsLabel: 'PDF tools',
@@ -117,6 +117,7 @@ export const SIDEBAR: SidebarProps = {
 };
 
 export const FOOTER: FooterProps = {
+  ...orizFooter,
   name: 'Oriz Files',
   blurb: 'Free PDF, invoice and resume tools that run in your browser. Your files stay on your device.',
   sectionTitle: 'Files',

@@ -1,10 +1,10 @@
 import '../../styles/resume.css';
-import { Badge } from '@chirag127/oriz-shell/ui/badge';
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { Label } from '@chirag127/oriz-shell/ui/label';
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   emptyResume,
