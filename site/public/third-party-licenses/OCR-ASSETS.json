@@ -1,0 +1,110 @@
+{
+  "acquired": "2026-12-30",
+  "note": "Acquisition hashes matched pinned jsDelivr metadata. Integrity values document bytes; browser SRI enforcement is not claimed. No archives extracted or OCR executed.",
+  "assets": [
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/worker.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/tesseract.js@7.0.0",
+      "bytes": 111307,
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      "integrity": "sha256-V2t99+M5PhN+UYSTV8mttT/nrBu2m/oGzz1hUg8YLG0="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/core/tesseract-core-lstm.wasm.js",
+      "source": "https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/tesseract-core-lstm.wasm.js",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/tesseract.js-core@7.0.0",
+      "bytes": 3896484,
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+      "integrity": "sha256-7vX4svjiDhUGgLIK2uxKYLq6/uOtvoqUWDyB/uRuhoA="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/core/tesseract-core-simd-lstm.wasm.js",
+      "source": "https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/tesseract-core-simd-lstm.wasm.js",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/tesseract.js-core@7.0.0",
+      "bytes": 3899472,
+      "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+      "integrity": "sha256-xYtGpMeWwLivzPd1kdW4dbaJa0XUArvOjKpvU2JEezg="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "source": "https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/tesseract.js-core@7.0.0",
+      "bytes": 3905767,
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+      "integrity": "sha256-hhpTbPnvjmPLZE1XurOcOI8399a29gAkt0HF9rOaWbM="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/eng.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/eng@1.0.0",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      "integrity": "sha256-RbTLNGckrBd08cNvQvGCuIe82yjr5j5v/5CsQfP8/5E="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/hin.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/hin@1.0.0/4.0.0_best_int/hin.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/hin@1.0.0",
+      "bytes": 1389692,
+      "sha256": "f3b6a0d320df38d886178cdd727b90dbf9df3db053adb32bd9cf73f0463cda07",
+      "integrity": "sha256-87ag0yDfONiGF4zdcnuQ2/nfPbBTrbMr2c9z8EY82gc="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/spa.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/spa@1.0.0/4.0.0_best_int/spa.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/spa@1.0.0",
+      "bytes": 2100190,
+      "sha256": "40be52f97b5d4eb7460073dc1f94cd546b27150333c0bf854ed7e7132db6bceb",
+      "integrity": "sha256-QL5S+XtdTrdGAHPcH5TNVGsnFQMzwL+FTtfnEy22vOs="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/fra.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/4.0.0_best_int/fra.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/fra@1.0.0",
+      "bytes": 707406,
+      "sha256": "d611139672b3752c7097e671e4a1d9209dfd37f2aeb081ef6487fba3351e9255",
+      "integrity": "sha256-1hETlnKzdSxwl+Zx5KHZIJ39N/KusIHvZIf7ozUeklU="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/deu.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu@1.0.0/4.0.0_best_int/deu.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/deu@1.0.0",
+      "bytes": 1333102,
+      "sha256": "306c4280d0cbed46fbff727486bd43b92730181bae80f56941a091f363bdf28b",
+      "integrity": "sha256-MGxCgNDL7Ub7/3J0hr1DuScwGBuugPVpQaCR82O98os="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/por.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/por@1.0.0/4.0.0_best_int/por.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/por@1.0.0",
+      "bytes": 1392239,
+      "sha256": "dacebc1386ddaaf8389f81094236cca0d690897cde693d48cbdaa881c86e2b4c",
+      "integrity": "sha256-2s68E4bdqvg4n4EJQjbMoNaQiXzeaT1Iy9qogchuK0w="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/ita.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/ita@1.0.0/4.0.0_best_int/ita.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/ita@1.0.0",
+      "bytes": 1660998,
+      "sha256": "f702fcfad297ce028ede3626d1467b67939f23ff23595f9badd54681cf25a4d3",
+      "integrity": "sha256-9wL8+tKXzgKO3jYm0UZ7Z5OfI/8jWV+brdVGgc8lpNM="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/tam.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/tam@1.0.0/4.0.0_best_int/tam.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/tam@1.0.0",
+      "bytes": 1446167,
+      "sha256": "2c4b255ede87931cb56c20a5b2b8e2cda4913e34fb3e4957f9b9e04ea069ff21",
+      "integrity": "sha256-LEslXt6Hkxy1bCClsrjizaSRPjT7PklX+bngTqBp/yE="
+    },
+    {
+      "path": "/tools/files/ocr/tesseract-7.0.0/lang/ben.traineddata.gz",
+      "source": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/ben@1.0.0/4.0.0_best_int/ben.traineddata.gz",
+      "metadata": "https://data.jsdelivr.com/v1/package/npm/@tesseract.js-data/ben@1.0.0",
+      "bytes": 1373429,
+      "sha256": "a7c1fd170b796d6b8d01b401d4bfcc54409f47b313a200e9e3756ce20d742725",
+      "integrity": "sha256-p8H9Fwt5bWuNAbQB1L/MVECfR7MTogDp43Vs4g10JyU="
+    }
+  ]
+}

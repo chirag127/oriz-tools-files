@@ -126,7 +126,7 @@ export const MORE_TOOLS: readonly PdfToolDef[] = [
       {
         question: 'Are my pages uploaded?',
         answer:
-          'No. The pages are read in your browser. Only the small language data file is fetched from a public CDN the first time you use a language.',
+          'No. The pages are read in your browser. The pinned OCR worker, engine and language data are loaded from this site when needed.',
       },
       {
         question: 'How accurate is it?',

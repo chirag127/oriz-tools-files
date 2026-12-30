@@ -31,6 +31,16 @@ describe.runIf(existsSync(dist))('kit shell in the built pages', () => {
   const home = existsSync(dist) ? read('index.html') : '';
   const merge = existsSync(dist) ? read('merge-pdf/index.html') : '';
 
+  it('every built page has the kit header, sidebar, frame and footer', () => {
+    for (const path of htmlFiles(dist)) {
+      const html = readFileSync(path, 'utf8');
+      expect(header(html), path).toContain('data-oriz-header');
+      expect(sidebar(html), path).toContain('data-oriz-sidebar-heading');
+      expect(html, path).toContain('data-oriz-frame-grid');
+      expect(footer(html), path).toContain('>Cookies<');
+    }
+  });
+
   it('header has ghost nav buttons, no pills and nothing sticky', () => {
     for (const html of [home, merge]) {
       const h = header(html);

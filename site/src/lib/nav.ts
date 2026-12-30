@@ -127,6 +127,7 @@ export const FOOTER: FooterProps = {
   more: [
     { label: 'Source code', href: 'https://github.com/chirag127/oriz-tools-files' },
     { label: 'llms.txt', href: '/tools/files/llms.txt' },
+    { label: 'Third-party licenses', href: '/tools/files/third-party-licenses/COMPONENTS.txt' },
     { label: 'Files privacy policy', href: '/tools/files/privacy/' },
     { label: 'Files terms of use', href: '/tools/files/terms/' },
   ],

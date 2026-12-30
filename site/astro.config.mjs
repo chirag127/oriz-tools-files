@@ -40,7 +40,7 @@ export default defineConfig({
       },
       generateSW: {
         globPatterns: ['**/*.{js,css,html,svg,png}'],
-        globIgnores: ['**/pdf.worker*.mjs'],
+        globIgnores: ['**/pdf.worker*.mjs', '**/ocr/**'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: null,
         runtimeCaching: [

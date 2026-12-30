@@ -1,0 +1,90 @@
+OCR runtime: source and third-party notices
+
+The OCR tool processes document pages locally in the browser. It loads packaged, pinned assets from /tools/files/ocr/tesseract-7.0.0/ on this site, implementing the owning local-engine policy. OCR-ASSETS.json records acquisition URLs, byte sizes and observed SHA-256 hashes; these hashes identify acquired bytes, not an exhaustive binary provenance proof. Worker and core are 7.0.0; each language package is pinned to 1.0.0. No CDN runtime fallback is configured. Language caching uses a separate versioned namespace without deleting older caches. OCR assets are excluded from service-worker precaching; offline OCR availability is not guaranteed.
+
+The names below are files in this same notice directory, available under https://oriz.in/tools/files/third-party-licenses/. COMPONENTS.txt is the site-wide notice index. This accounting identifies available upstream notice inputs, not an exhaustive binary attribution or a legal compliance determination.
+
+Worker and runtime
+------------------
+tesseract.js 7.0.0: tesseract.js-LICENSE.txt.
+Local worker: /tools/files/ocr/tesseract-7.0.0/worker.min.js
+Acquisition source: https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js
+Its exact published sidecar is reproduced as tesseract-worker-7.0.0-LICENSE.txt, from https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js.LICENSE.txt.
+The worker's published source map identifies the following bundled packages. Versions below are from the upstream 7.0.0 source lockfile; the map does not independently establish the exact lockfile versions used to build the delivered worker.
+Source map: https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js.map
+Lockfile: https://github.com/naptha/tesseract.js/blob/42eae669e4b3a66429d8516f078912cc747a89df/package-lock.json
+
+buffer 6.0.3: ocr-worker-buffer-LICENSE.txt
+  https://cdn.jsdelivr.net/npm/buffer@6.0.3/LICENSE
+ieee754 1.2.1: ocr-worker-ieee754-LICENSE.txt
+  https://cdn.jsdelivr.net/npm/ieee754@1.2.1/LICENSE
+base64-js 1.5.1: ocr-worker-base64-js-LICENSE.txt
+  https://cdn.jsdelivr.net/npm/base64-js@1.5.1/LICENSE
+bmp-js 0.1.0: ocr-worker-bmp-js-LICENSE.txt
+  https://cdn.jsdelivr.net/npm/bmp-js@0.1.0/LICENSE
+idb-keyval 6.2.1: ocr-worker-idb-keyval-LICENSE.txt (copyright and Apache notice); Apache 2.0 text: tesseract.js-LICENSE.txt
+  https://raw.githubusercontent.com/jakearchibald/idb-keyval/v6.2.1/LICENCE
+  This is distinct from idb 8.0.4, whose notice is idb-LICENSE.txt.
+is-url 1.2.4: ocr-worker-is-url-LICENSE.txt (the package's LICENSE-MIT has no copyright holder listed); package metadata identifies MIT:
+  https://cdn.jsdelivr.net/npm/is-url@1.2.4/package.json
+regenerator-runtime 0.13.11: ocr-worker-regenerator-runtime-LICENSE.txt
+  https://cdn.jsdelivr.net/npm/regenerator-runtime@0.13.11/LICENSE
+wasm-feature-detect 1.8.0: ocr-worker-wasm-feature-detect-LICENSE.txt
+  https://cdn.jsdelivr.net/npm/wasm-feature-detect@1.8.0/LICENSE
+zlibjs 0.3.1: ocr-worker-zlibjs-LICENSE.txt
+  https://cdn.jsdelivr.net/npm/zlibjs@0.3.1/LICENSE
+
+Core and build/link inputs
+--------------------------
+tesseract.js-core 7.0.0: tesseract.js-core-LICENSE.txt.
+Local core base: /tools/files/ocr/tesseract-7.0.0/core
+Acquisition source base: https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/
+The app selects one of tesseract-core-lstm.wasm.js, tesseract-core-simd-lstm.wasm.js or tesseract-core-relaxedsimd-lstm.wasm.js, depending on browser capabilities. These builds embed WebAssembly in the JavaScript file.
+Source, build instructions, and upstream modification descriptions: https://github.com/naptha/tesseract.js-core/tree/v7.0.0
+Build script: https://github.com/naptha/tesseract.js-core/blob/v7.0.0/build.sh
+Pinned submodules: https://api.github.com/repos/naptha/tesseract.js-core/contents/third_party?ref=v7.0.0
+Link configuration: https://github.com/Balearica/tesseract/blob/2a9c1c49c360462733c386d2a44fcd22c4e21411/CMakeLists.txt
+
+These are identified upstream build/link inputs. Static linking can eliminate unused portions; listing an input does not prove every component or function is present in each delivered variant.
+
+Modified Tesseract fork 5.3.0: ocr-core-tesseract-fork-LICENSE.txt
+  https://github.com/Balearica/tesseract/tree/2a9c1c49c360462733c386d2a44fcd22c4e21411
+  https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/LICENSE
+  The core project's README describes its upstream fork modifications, including Emscripten build, SIMD and API changes; these are not claimed as local modifications.
+Leptonica: ocr-core-leptonica-LICENSE.txt
+  https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/leptonica-license.txt
+libjpeg (IJG 9a): ocr-core-libjpeg-README.txt
+  https://raw.githubusercontent.com/LuaDist/libjpeg/6c0fcb8ddee365e7abc4d332662b06900612e923/README
+  This software is based in part on the work of the Independent JPEG Group.
+giflib: ocr-core-giflib-COPYING.txt
+  https://raw.githubusercontent.com/mirrorer/giflib/fa37672085ce4b3d62c51627ab3c8cf2dda8009a/COPYING
+libpng: ocr-core-libpng-LICENSE.txt
+  https://raw.githubusercontent.com/pnggroup/libpng/a37d4836519517bdce6cb9d956092321eca3e73b/LICENSE
+libtiff: ocr-core-libtiff-COPYRIGHT.txt
+  https://gitlab.com/libtiff/libtiff/-/raw/b51bb157123264e26d34c09cc673d213aea61fc7/COPYRIGHT
+libwebp: ocr-core-libwebp-COPYING.txt and ocr-core-libwebp-PATENTS.txt
+  https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/COPYING
+  https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/PATENTS
+openlibm: ocr-core-openlibm-LICENSE.txt
+  https://raw.githubusercontent.com/JuliaMath/openlibm/ae2d91698508701c83cab83714d42a1146dccf85/LICENSE.md
+  Its mixed notice names particular test files in its LGPL statement; this does not establish that those tests ship in OCR.
+zlib: ocr-core-zlib-README.txt
+  https://raw.githubusercontent.com/madler/zlib/21767c654d31d2dccdde4330529775c6c5fd5389/README
+
+The upstream core build configuration pins Emscripten 4.0.15; this does not independently establish the toolchain used to produce the published binary. For toolchain and potentially incorporated runtime material, the upstream terms are reproduced in ocr-core-emscripten-LICENSE.txt and ocr-core-musl-COPYRIGHT.txt:
+  https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/LICENSE
+  https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/system/lib/libc/musl/COPYRIGHT
+Toolchain use alone does not establish that every associated component is present in the delivered binary. The build references an embedded pdf.ttf; its separate font provenance has not been established.
+
+Language data
+-------------
+Available languages: eng (English), hin (Hindi), spa (Spanish), fra (French), deu (German), por (Portuguese), ita (Italian), tam (Tamil), ben (Bengali).
+On a cache miss, the runtime requests /tools/files/ocr/tesseract-7.0.0/lang/<code>.traineddata.gz. Each file was acquired from https://cdn.jsdelivr.net/npm/@tesseract.js-data/<code>@1.0.0/4.0.0_best_int/<code>.traineddata.gz and checked against the pinned package metadata hash. OCR-ASSETS.json records those observed identities. The previous runtime used an unversioned CDN URL; the new versioned cache namespace avoids silently reusing that data.
+
+The package project's best_int data is described as integerized tessdata_best. Its conversion script and recorded data submodule are:
+  https://github.com/naptha/tessdata/blob/b86746569320a6103cea84cc2b8d9ee74f0f45d3/gzip-integerize-traineddata.sh
+  https://api.github.com/repos/naptha/tessdata/contents/tesseract-ocr?ref=b86746569320a6103cea84cc2b8d9ee74f0f45d3
+The pinned tessdata_best README states that its model data is Apache-2.0; its license is reproduced as ocr-language-tessdata-best-LICENSE.txt:
+  https://github.com/tesseract-ocr/tessdata_best/blob/e9f15884bc503cf905c8a1dbbc9cb14458152628/README.md
+  https://github.com/tesseract-ocr/tessdata_best/blob/e9f15884bc503cf905c8a1dbbc9cb14458152628/LICENSE
+Separately, registry metadata for each of the nine @tesseract.js-data packages at 1.0.0 reports MIT as the package license, for example https://registry.npmjs.org/@tesseract.js-data%2feng/1.0.0. Package metadata and the underlying data attribution are distinct inputs; neither is asserted to override the other. The pinned source tree and package listings support provenance but do not prove the identity of bytes historically delivered by the former unversioned runtime URL.

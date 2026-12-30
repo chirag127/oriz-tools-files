@@ -6,6 +6,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { openPdfViewer } from '@/lib/browser-lazy';
 import { downloadBytes } from '@/lib/download';
 import { formatOcrText, hasOcrText, joinSearchablePages, OCR_LANGUAGES } from '@/lib/ocr';
+import { OCR_WORKER_OPTIONS } from '@/lib/ocr-runtime';
 import { isPdfFile, pluralize } from '@/lib/options';
 import { baseName, describeFileError, formatBytes } from '@/lib/pdf-utils';
 import { FileDrop, PrivacyLine, ToolMessages } from './shared';
@@ -47,7 +48,7 @@ export default function OcrTool() {
     let worker: { terminate: () => Promise<unknown> } | null = null;
     try {
       const { createWorker } = await import('tesseract.js');
-      const w = await createWorker(lang);
+      const w = await createWorker(lang, 1, OCR_WORKER_OPTIONS);
       worker = w;
       viewer = await openPdfViewer(file);
       const pagesText: string[] = [];
