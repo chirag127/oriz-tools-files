@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      approve_preview:
+        description: Explicitly approve the configured preview deployment
+        type: boolean
+        required: true
+        default: false
 
 defaults:
   run:
@@ -36,7 +43,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v7
-        if: success() && github.event_name == 'push'
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         with:
           name: dist-worker
           path: site/dist-worker
@@ -44,7 +51,7 @@ jobs:
 
   deploy-preview:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approve_preview
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
